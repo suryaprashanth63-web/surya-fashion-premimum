@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SURYA Fashion Premium — Piece Details</title>
+  <link rel="icon" href="../shared/assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <style>
+    .crumb-bar {
+      padding: 18px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .crumb-bar a { text-decoration: none; }
+    .crumb-bar a:hover { color: var(--gold); }
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pager a {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 44px;
+      align-items: start;
+      padding: 10px 0 48px;
+    }
+
+    /* 3D INTERACTIVE STAGE */
+    .stage-wrap {
+      position: sticky;
+      top: 90px;
+    }
+    .stage-box {
+      position: relative;
+      height: 560px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: radial-gradient(ellipse 72% 62% at 50% 44%, color-mix(in srgb, var(--panel) 55%, transparent) 0%, transparent 82%);
+      display: grid;
+      place-items: center;
+      perspective: 1400px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+      transition: border-color 0.5s var(--ease), background 0.6s var(--ease);
+    }
+    .stage-box:active { cursor: grabbing; }
+    .stage-hint {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mute);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .stage-hint .badge {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .plinth-shadow {
+      position: absolute;
+      bottom: 34px;
+      width: 240px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.1) 45%, transparent 72%);
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* 3D SLAB OBJECT */
+    .slab {
+      position: relative;
+      width: min(300px, 72vw);
+      height: min(415px, 98vw);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -16deg));
+      transition: transform 0.12s ease-out;
+      color: #1f1b16;
+    }
+    .slab.smooth {
+      transition: transform 0.8s var(--ease);
+    }
+
+    .slab-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      border-radius: 12px;
+      border: 1px solid #dfd6c2;
+    }
+    .slab-front {
+      background: linear-gradient(165deg, #fffdf8 0%, #ede4cf 100%);
+      transform: translateZ(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      box-shadow: inset 0 0 0 10px rgba(247, 245, 239, 0.55);
+    }
+    .slab-front::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(196, 163, 90, 0.45);
+      transform: translateZ(14px);
+      pointer-events: none;
+    }
+    .slab-art {
+      width: 92%;
+      height: 78%;
+      display: grid;
+      place-items: center;
+      transform: translateZ(54px);
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #dfd6c2;
+      box-shadow: 0 20px 30px rgba(31, 27, 22, 0.2);
+    }
+    .slab-art.cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slab-art.contain {
+      background: #ffffff;
+      padding: 10px;
+    }
+    .slab-art.contain img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .slab-label {
+      position: absolute;
+      bottom: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7a7266;
+      transform: translateZ(26px);
+    }
+
+    /* BACK FACE */
+    .slab-back {
+      background: linear-gradient(160deg, #25201a 0%, #171410 100%);
+      color: #f7f5ef;
+      transform: rotateY(180deg) translateZ(8px);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #3a3228;
+    }
+    .back-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #3a3228;
+      padding-bottom: 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .slab-back h3 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.65rem;
+      margin: 10px 0 6px;
+    }
+    .back-specs {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #cbc2b2;
+    }
+    .back-specs b {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .back-foot {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8c8474;
+      border-top: 1px solid #3a3228;
+      padding-top: 10px;
+    }
+
+    /* 3D SLAB THICKNESS WALLS */
+    .slab-edge {
+      position: absolute;
+      background: linear-gradient(180deg, #d7ccb4, #b7a889);
+    }
+    .edge-right { top: 4px; bottom: 4px; right: -8px; width: 16px; transform: rotateY(90deg); }
+    .edge-left  { top: 4px; bottom: 4px; left: -8px; width: 16px; transform: rotateY(-90deg); }
+    .edge-top   { left: 4px; right: 4px; top: -8px; height: 16px; transform: rotateX(90deg); }
+    .edge-bot   { left: 4px; right: 4px; bottom: -8px; height: 16px; transform: rotateX(-90deg); }
+
+    .controls-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .ctrl-btn {
+      flex: 1 1 90px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .ctrl-btn:hover { border-color: var(--ink); }
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* RIGHT COLUMN INFO */
+    .piece-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.06;
+      margin-bottom: 6px;
+    }
+    .piece-price {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .piece-desc {
+      color: var(--mute);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin: 14px 0 8px;
+    }
+    .field-label b { color: var(--ink); }
+    .color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13px;
+    }
+    .color-chip i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      display: inline-block;
+    }
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sz-btn {
+      min-width: 52px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sz-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .cta-box {
+      margin: 20px 0;
+      display: grid;
+      gap: 10px;
+    }
+    .specs-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .spec-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13px;
+    }
+    .spec-item b {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .spec-item span { color: var(--mute); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 120;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (max-width: 860px) {
+      .detail-grid { grid-template-columns: 1fr; gap: 22px; }
+      .stage-wrap { position: static; }
+      .stage-box { height: 460px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wm-bg on"><span id="wm-text">SURYA</span></div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <img src="../shared/assets/logo.png" alt="SURYA Fashion Premium" />
+        <span class="brand-word">SURYA Fashion Premium</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="collection.html">Collection</a></li>
+        <li><a href="orders.html">Orders</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-nav-btn" type="button" data-open-cart>Bag <span class="cart-badge" data-cart-badge>0</span></button>
+        <button class="mob-menu-btn" id="mob-menu-toggle" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+    <nav class="mob-nav-panel" id="mob-nav-panel" aria-label="Mobile Navigation">
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="orders.html">Orders</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="crumb-bar">
+        <a id="back-col" href="collection.html">&larr; Back to Collection</a>
+        <div class="pager">
+          <a id="prev-link" href="#">&lsaquo; Prev</a>
+          <span id="sku-label">SRY-02</span>
+          <a id="next-link" href="#">Next &rsaquo;</a>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="stage-wrap">
+          <div class="stage-box" id="stage">
+            <div class="stage-hint">
+              <span>Drag to Rotate 3D</span>
+              <span class="badge" id="stage-sku">SRY-02</span>
+            </div>
+            <div class="plinth-shadow" id="plinth-shadow"></div>
+
+            <div class="slab" id="slab">
+              <div class="slab-edge edge-left"></div>
+              <div class="slab-edge edge-right"></div>
+              <div class="slab-edge edge-top"></div>
+              <div class="slab-edge edge-bot"></div>
+
+              <div class="slab-face slab-front">
+                <div class="slab-art" id="slab-art">
+                  <img id="piece-img" src="" alt="" />
+                </div>
+                <div class="slab-label">
+                  <span>SURYA</span>
+                  <span id="slab-cat">Category</span>
+                </div>
+              </div>
+
+              <div class="slab-face slab-back">
+                <div class="back-head">
+                  <span>SURYA ARCHIVE</span>
+                  <span id="back-sku">SRY-02</span>
+                </div>
+                <div>
+                  <h3 id="back-name">Piece Name</h3>
+                  <ul class="back-specs">
+                    <li><b>Fabric</b><span id="back-fabric"></span></li>
+                    <li><b>Fit</b><span id="back-fit"></span></li>
+                    <li><b>Care</b><span id="back-care"></span></li>
+                  </ul>
+                </div>
+                <div class="back-foot">Made to be lived in.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <button type="button" class="ctrl-btn" id="btn-spin">Spin 360&deg;</button>
+            <button type="button" class="ctrl-btn" id="btn-flip">Flip Back</button>
+            <button type="button" class="ctrl-btn" id="btn-reset">Reset Angle</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow" id="piece-cat">Category</span>
+          <h1 class="piece-title" id="piece-name">Piece Name</h1>
+          <div class="piece-price" id="piece-price">₹0</div>
+          <p class="piece-desc" id="piece-desc"></p>
+
+          <div class="field-label"><span>Colour</span><b id="color-name"></b></div>
+          <div class="color-chip"><i id="color-swatch"></i><span id="color-text"></span></div>
+
+          <div class="field-label"><span>Select Size</span><b id="size-guide-txt"></b></div>
+          <div class="size-row" id="size-row"></div>
+
+          <div class="cta-box">
+            <button type="button" class="btn-primary full" id="add-bag-btn">Add to Bag</button>
+            <a class="pill outline full" href="orders.html">View Bag &amp; Order Summary &rarr;</a>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-item"><b>Fabric</b><span id="spec-fabric"></span></div>
+            <div class="spec-item"><b>Fit</b><span id="spec-fit"></span></div>
+            <div class="spec-item"><b>Care</b><span id="spec-care"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="yr"></span> SURYA Fashion Premium. All rights reserved.</span>
+      <span>Made to be lived in.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Added to Bag</div>
+
+  <script src="../shared/sizes.js"></script>
+  <script src="../shared/products.js"></script>
+  <script src="../shared/cart.js"></script>
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    const products = window.SURYA_PRODUCTS || [];
+    const params = new URLSearchParams(window.location.search);
+    const idParam = params.get("id");
+    const slugParam = params.get("slug");
+
+    let idx = 0;
+    if (slugParam) {
+      const found = products.findIndex((p) => p.slug === slugParam);
+      if (found >= 0) idx = found;
+    } else if (idParam !== null && !Number.isNaN(Number(idParam))) {
+      const n = Number(idParam);
+      if (n >= 0 && n < products.length) idx = n;
+    }
+
+    const piece = products[idx];
+    if (piece) {
+      document.title = `${piece.name} — SURYA Fashion Premium`;
+
+      const t = window.SURYA_GET_THEME(piece);
+      const root = document.documentElement;
+      root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--panel", t.panel);
+      root.style.setProperty("--card", t.dark ? t.panel : "#fffdf8");
+      root.style.setProperty("--line", t.line);
+      root.style.setProperty("--ink", t.ink);
+      root.style.setProperty("--mute", t.mute);
+      root.style.setProperty("--accent", t.accent);
+      root.style.setProperty("--accent-ink", t.accentInk);
+      root.style.setProperty("--wm", t.wm);
+      document.body.classList.toggle("theme-dark", !!t.dark);
+
+      document.getElementById("wm-text").textContent = piece.name;
+      document.getElementById("back-col").href = `collection.html?cat=${piece.group}`;
+      document.getElementById("sku-label").textContent = piece.sku;
+      document.getElementById("stage-sku").textContent = piece.sku;
+      document.getElementById("slab-cat").textContent = piece.category;
+      document.getElementById("back-sku").textContent = piece.sku;
+      document.getElementById("back-name").textContent = piece.name;
+      document.getElementById("back-fabric").textContent = piece.fabric;
+      document.getElementById("back-fit").textContent = piece.fit;
+      document.getElementById("back-care").textContent = piece.care;
+
+      document.getElementById("prev-link").href = `piece.html?id=${(idx - 1 + products.length) % products.length}`;
+      document.getElementById("next-link").href = `piece.html?id=${(idx + 1) % products.length}`;
+
+      const slabArt = document.getElementById("slab-art");
+      slabArt.className = "slab-art " + (piece.fitMode === "cover" ? "cover" : "contain");
+      if (piece.fitMode !== "cover" && piece.bgMat && piece.bgMat !== "none") {
+        slabArt.style.background = piece.bgMat;
+      }
+      const img = document.getElementById("piece-img");
+      img.src = window.SURYA_CART.resolveAsset(piece.image);
+      img.alt = piece.name;
+
+      document.getElementById("piece-cat").textContent = `${piece.category} · Theme: ${piece.theme}`;
+      document.getElementById("piece-name").textContent = piece.name;
+      document.getElementById("piece-price").textContent = piece.price;
+      document.getElementById("piece-desc").textContent = piece.description;
+      document.getElementById("spec-fabric").textContent = piece.fabric;
+      document.getElementById("spec-fit").textContent = piece.fit;
+      document.getElementById("spec-care").textContent = piece.care;
+
+      const color = (piece.colors && piece.colors[0]) || { name: "Signature", hex: "#1f1b16" };
+      document.getElementById("color-name").textContent = color.name;
+      document.getElementById("color-text").textContent = color.name;
+      document.getElementById("color-swatch").style.background = color.hex;
+
+      let selectedSize = piece.sizes[Math.min(1, piece.sizes.length - 1)];
+      function renderSizes() {
+        const info = window.SURYA_GET_SIZE_INFO(selectedSize);
+        document.getElementById("size-guide-txt").textContent = info ? `${selectedSize} · ${info}` : selectedSize;
+        const row = document.getElementById("size-row");
+        row.innerHTML = "";
+        piece.sizes.forEach((sz) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sz-btn" + (sz === selectedSize ? " active" : "");
+          btn.textContent = sz;
+          btn.addEventListener("click", () => {
+            selectedSize = sz;
+            renderSizes();
+          });
+          row.appendChild(btn);
+        });
+      }
+      renderSizes();
+
+      const toastEl = document.getElementById("toast");
+      document.getElementById("add-bag-btn").addEventListener("click", () => {
+        window.SURYA_CART.addItem({
+          id: piece.id,
+          sku: piece.sku,
+          slug: piece.slug,
+          name: piece.name,
+          price: piece.price,
+          color: color.name,
+          size: selectedSize,
+          image: piece.image,
+          qty: 1
+        });
+        toastEl.textContent = `Added ${piece.name} (${selectedSize})`;
+        toastEl.classList.add("show");
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
+      });
+    }
+
+    /* INTERACTIVE 3D STAGE CONTROLS */
+    const stage = document.getElementById("stage");
+    const slab = document.getElementById("slab");
+    const shadow = document.getElementById("plinth-shadow");
+    const btnSpin = document.getElementById("btn-spin");
+    const btnFlip = document.getElementById("btn-flip");
+    const btnReset = document.getElementById("btn-reset");
+
+    let rx = 6, ry = -16;
+    let dragging = false, startX = 0, startY = 0, baseRx = rx, baseRy = ry;
+    let spinning = false, rafId = null;
+
+    function applyRotation(smooth) {
+      slab.classList.toggle("smooth", !!smooth);
+      slab.style.setProperty("--rx", rx.toFixed(2) + "deg");
+      slab.style.setProperty("--ry", ry.toFixed(2) + "deg");
+      const shiftX = Math.sin((ry * Math.PI) / 180) * 18;
+      shadow.style.transform = `translateX(${shiftX.toFixed(1)}px) scale(${(1 - Math.abs(rx) / 160).toFixed(2)})`;
+    }
+    applyRotation(false);
+
+    stage.addEventListener("pointerdown", (e) => {
+      stopSpin();
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      baseRx = rx;
+      baseRy = ry;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      ry = baseRy + (e.clientX - startX) * 0.45;
+      rx = Math.max(-35, Math.min(35, baseRx - (e.clientY - startY) * 0.35));
+      applyRotation(false);
+    });
+    stage.addEventListener("pointerup", () => { dragging = false; });
+    stage.addEventListener("pointercancel", () => { dragging = false; });
+
+    function startSpin() {
+      spinning = true;
+      btnSpin.classList.add("active");
+      slab.classList.remove("smooth");
+      const tick = () => {
+        if (!spinning) return;
+        ry = (ry + 0.55) % 360;
+        applyRotation(false);
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function stopSpin() {
+      spinning = false;
+      btnSpin.classList.remove("active");
+      if (rafId) cancelAnimationFrame(rafId);
+    }
+
+    btnSpin.addEventListener("click", () => {
+      if (spinning) stopSpin(); else startSpin();
+    });
+    btnFlip.addEventListener("click", () => {
+      stopSpin();
+      const norm = ((ry % 360) + 360) % 360;
+      const showingBack = norm > 90 && norm < 270;
+      ry = showingBack ? -16 : 180;
+      rx = 4;
+      applyRotation(true);
+    });
+    btnReset.addEventListener("click", () => {
+      stopSpin();
+      rx = 6;
+      ry = -16;
+      applyRotation(true);
+    });
+  </script>
+</body>
+</html>

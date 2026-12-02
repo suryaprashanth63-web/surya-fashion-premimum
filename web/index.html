@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SURYA Fashion Premium</title>
+  <meta name="description" content="SURYA Fashion Premium — quality pieces with simple, timeless design. Made for everyday elegance." />
+  <link rel="icon" href="../shared/assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <style>
+    .hero-card {
+      background-image: url("../shared/assets/hero-bg.jpg");
+      perspective: 1200px;
+    }
+    .hero-inner {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transform: rotateX(var(--hrx, 0deg)) rotateY(var(--hry, 0deg));
+      transition: transform 0.25s ease-out;
+    }
+    .hero-logo { transform: translateZ(46px); }
+    .hero-inner .eyebrow { transform: translateZ(34px); }
+    .hero-inner h1 { transform: translateZ(28px); }
+    .hero-inner p { transform: translateZ(18px); }
+    .story-media {
+      will-change: transform;
+      transform: perspective(900px) rotateX(var(--arx, 0deg)) rotateY(var(--ary, 0deg));
+      transition: transform 0.25s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <img src="../shared/assets/logo.png" alt="SURYA Fashion Premium" />
+        <span class="brand-word">SURYA Fashion Premium</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="collection.html">Collection</a></li>
+        <li><a href="orders.html">Orders</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-nav-btn" type="button" data-open-cart>Bag <span class="cart-badge" data-cart-badge>0</span></button>
+        <button class="mob-menu-btn" id="mob-menu-toggle" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+    <nav class="mob-nav-panel" id="mob-nav-panel" aria-label="Mobile Navigation">
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="orders.html">Orders</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <section class="hero-sec">
+        <div class="hero-card">
+          <div class="hero-inner">
+            <img class="hero-logo" src="../shared/assets/logo.png" alt="SURYA crest" />
+            <span class="eyebrow">SURYA Fashion Premium</span>
+            <h1>Made to be lived in.</h1>
+            <p>Quality pieces with simple, timeless design. Made for everyday elegance.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-grid" id="about">
+        <div class="story-media">
+          <img src="../shared/assets/look-01.png" alt="SURYA editorial signature look" />
+        </div>
+        <div class="story-text">
+          <span class="eyebrow">Our Story</span>
+          <h2>Made with care, designed to last.</h2>
+          <p>SURYA began with one idea: well-made things should feel good to use and look good for years.</p>
+          <p>Every piece is chosen for its material, its fit and its finish. Nothing is there just to fill space.</p>
+        </div>
+      </section>
+
+      <div class="story-cta-wrap">
+        <a class="pill full" href="collection.html">Click here to see the collection &rarr;</a>
+      </div>
+
+      <section class="quote-card">
+        <blockquote>&ldquo;Simple things, done properly.&rdquo;</blockquote>
+        <cite>SURYA, our philosophy</cite>
+      </section>
+
+      <section class="contact-card" id="contact">
+        <span class="eyebrow">Connect with SURYA</span>
+        <h2>Need sizing or order help?</h2>
+        <p class="sub">Questions about pieces, measurements, or an order? Reach out directly via WhatsApp, email, or Instagram.</p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span>WhatsApp</span>
+            <a href="https://wa.me/918884331086" target="_blank" rel="noopener">+91 88843 31086</a>
+          </div>
+          <div class="contact-item">
+            <span>Email</span>
+            <a href="mailto:suryaprashnth63@gmail.com">suryaprashnth63@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span>Instagram</span>
+            <a href="https://instagram.com/softdev.jack" target="_blank" rel="noopener">@softdev.jack</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="yr"></span> SURYA Fashion Premium. All rights reserved.</span>
+      <span>Made to be lived in.</span>
+    </div>
+  </footer>
+
+  <script src="../shared/sizes.js"></script>
+  <script src="../shared/products.js"></script>
+  <script src="../shared/cart.js"></script>
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      function bindTilt(zone, target, rxVar, ryVar, maxX, maxY) {
+        if (!zone || !target) return;
+        let pending = false, lastE = null;
+        zone.addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "mouse") return;
+          lastE = e;
+          if (pending) return;
+          pending = true;
+          requestAnimationFrame(() => {
+            pending = false;
+            if (!lastE) return;
+            const r = zone.getBoundingClientRect();
+            const nx = (lastE.clientX - r.left) / r.width - 0.5;
+            const ny = (lastE.clientY - r.top) / r.height - 0.5;
+            target.style.setProperty(ryVar, (nx * maxY).toFixed(2) + "deg");
+            target.style.setProperty(rxVar, (-ny * maxX).toFixed(2) + "deg");
+          });
+        }, { passive: true });
+        zone.addEventListener("pointerleave", () => {
+          lastE = null;
+          target.style.setProperty(ryVar, "0deg");
+          target.style.setProperty(rxVar, "0deg");
+        });
+      }
+      bindTilt(document.querySelector(".hero-card"), document.querySelector(".hero-inner"), "--hrx", "--hry", 6, 8);
+      bindTilt(document.querySelector(".story-media"), document.querySelector(".story-media"), "--arx", "--ary", 10, 12);
+    }
+  </script>
+</body>
+</html>

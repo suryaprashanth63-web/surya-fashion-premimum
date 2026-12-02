@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SURYA Fashion Premium</title>
+  <link rel="icon" href="../shared/assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+
+  <div class="wm-bg" id="app-wm"><span id="app-wm-text">SURYA</span></div>
+
+  <!-- COMPACT APP TOP BAR (safe-area aware, no website nav links) -->
+  <header class="shell-bar" id="shell-bar">
+    <div class="shell-bar-inner">
+      <button type="button" class="shell-brand-btn" id="brand-home-btn" aria-label="SURYA Fashion Premium Home">
+        <img src="../shared/assets/logo.png" alt="SURYA" />
+        <span>SURYA Fashion Premium</span>
+      </button>
+      <span class="shell-screen-label" id="shell-screen-label">Home</span>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+
+    <!-- SCREEN 1: HOME -->
+    <section class="app-screen active" id="screen-home" aria-label="Home">
+      <div class="app-hero">
+        <div class="app-hero-inner">
+          <img class="app-hero-logo" src="../shared/assets/logo.png" alt="SURYA crest" />
+          <span class="eyebrow">SURYA Fashion Premium</span>
+          <h1>Made to be lived in.</h1>
+          <p>Quality pieces with simple, timeless design.</p>
+        </div>
+      </div>
+
+      <div class="sec-row">
+        <span class="eyebrow" style="margin-bottom:0;">Categories</span>
+        <button type="button" class="text-action" id="home-see-all">View All (43)</button>
+      </div>
+      <div class="cat-rail" id="home-cat-rail" aria-label="Categories"></div>
+
+      <div class="app-story">
+        <div class="app-story-thumb">
+          <img src="../shared/assets/look-01.png" alt="SURYA edit look" />
+        </div>
+        <div>
+          <span class="eyebrow">Our Philosophy</span>
+          <h2>Simple things, done properly.</h2>
+          <p>Chosen for material, fit, and finish. Nothing here just to fill space.</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary full app-cta home-shop-cta" id="home-shop-btn">SHOP NOW &rarr;</button>
+
+      <div class="app-contact">
+        <span class="eyebrow">Studio Support</span>
+        <p>WhatsApp +91 88843 31086 &middot; suryaprashnth63@gmail.com &middot; @softdev.jack</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: SHOP -->
+    <section class="app-screen" id="screen-shop" aria-label="Shop">
+      <div class="shop-search-wrap">
+        <input type="search" id="shop-search" placeholder="Search name, SKU, fabric..." aria-label="Search products" />
+      </div>
+      <div class="chip-rail" id="shop-cats" role="tablist" aria-label="Filter by category"></div>
+      <div class="shop-meta">
+        <span id="shop-count">43 pieces</span>
+      </div>
+      <div class="shop-grid-2col" id="shop-grid"></div>
+    </section>
+
+    <!-- SCREEN 3: IN-APP PRODUCT DETAIL -->
+    <section class="app-screen" id="screen-detail" aria-label="Product Detail">
+      <div class="detail-top-bar">
+        <button type="button" class="back-btn" id="detail-back-btn">&larr; Back</button>
+        <div class="detail-pager">
+          <button type="button" class="pager-btn" id="detail-prev-btn" aria-label="Previous piece">&lsaquo;</button>
+          <span id="detail-sku">SRY-01</span>
+          <button type="button" class="pager-btn" id="detail-next-btn" aria-label="Next piece">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div class="app-stage" id="app-stage">
+        <div class="app-slab" id="app-slab">
+          <div class="slab-face slab-front">
+            <div class="slab-art" id="detail-art">
+              <img id="detail-img" src="" alt="" />
+            </div>
+            <div class="slab-foot"><span>SURYA</span><span id="detail-slab-cat">Category</span></div>
+          </div>
+          <div class="slab-face slab-back">
+            <div class="back-top"><span>SURYA ARCHIVE</span><span id="detail-back-sku">SRY-01</span></div>
+            <div>
+              <h3 id="detail-back-name">Piece</h3>
+              <p id="detail-back-fabric"></p>
+              <p id="detail-back-fit"></p>
+            </div>
+            <div class="back-foot">Made to be lived in.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-actions">
+        <button type="button" class="ctrl-chip" id="detail-spin-btn">Spin 360&deg;</button>
+        <button type="button" class="ctrl-chip" id="detail-flip-btn">Flip Back</button>
+        <button type="button" class="ctrl-chip" id="detail-reset-btn">Reset</button>
+      </div>
+
+      <div class="detail-info">
+        <span class="eyebrow" id="detail-cat">Category</span>
+        <h1 class="detail-title" id="detail-name">Piece Name</h1>
+        <div class="detail-price" id="detail-price">₹0</div>
+        <p class="detail-desc" id="detail-desc"></p>
+
+        <div class="opt-head"><span>Colour</span><b id="detail-color"></b></div>
+        <div class="pal-pill"><i id="detail-swatch"></i><span id="detail-color-txt"></span></div>
+
+        <div class="opt-head"><span>Select Size</span><b id="detail-size-info"></b></div>
+        <div class="size-grid" id="detail-sizes"></div>
+
+        <button type="button" class="btn-primary full app-cta" id="detail-add-btn">Add to Bag</button>
+
+        <div class="spec-stack">
+          <div class="spec-box"><b>Fabric</b><span id="detail-fabric"></span></div>
+          <div class="spec-box"><b>Fit</b><span id="detail-fit"></span></div>
+          <div class="spec-box"><b>Care</b><span id="detail-care"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: BAG -->
+    <section class="app-screen" id="screen-bag" aria-label="Bag">
+      <div class="sec-row">
+        <h1 class="screen-h1">Your Bag</h1>
+        <button type="button" class="text-action" id="bag-clear-btn">Clear</button>
+      </div>
+      <div id="bag-items"></div>
+      <div class="bag-summary-card" id="bag-summary-card">
+        <div class="sum-row"><span>Subtotal</span><b id="bag-subtotal">₹0</b></div>
+        <div class="sum-row"><span>Delivery</span><span>Free</span></div>
+        <div class="sum-row grand"><span>Total</span><b id="bag-total">₹0</b></div>
+        <button type="button" class="btn-primary full app-cta" id="bag-checkout-btn">Checkout &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: ORDERS -->
+    <section class="app-screen" id="screen-orders" aria-label="Orders">
+      <div class="sec-row" style="margin-top:4px;">
+        <h1 class="screen-h1">Orders &amp; Delivery</h1>
+        <button type="button" class="pill outline sm-pill" id="orders-open-track-btn">Track Order</button>
+      </div>
+
+      <div class="orders-bag-box" id="orders-bag-summary"></div>
+
+      <form class="app-form" id="app-order-form">
+        <h2 class="form-title">Delivery Details</h2>
+        <div class="f-group">
+          <label for="ord-name">Full Name *</label>
+          <input id="ord-name" type="text" placeholder="Your full name" required />
+        </div>
+        <div class="f-group">
+          <label for="ord-phone">Phone / WhatsApp *</label>
+          <input id="ord-phone" type="tel" placeholder="+91 88843 31086" required />
+        </div>
+        <div class="f-group">
+          <label for="ord-email">Email *</label>
+          <input id="ord-email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="f-group">
+          <label for="ord-address">Street Address *</label>
+          <input id="ord-address" type="text" placeholder="House / Flat, Building, Street" required />
+        </div>
+        <div class="f-split">
+          <div class="f-group">
+            <label for="ord-city">City *</label>
+            <input id="ord-city" type="text" placeholder="Bengaluru" required />
+          </div>
+          <div class="f-group">
+            <label for="ord-pin">PIN Code *</label>
+            <input id="ord-pin" type="text" inputmode="numeric" maxlength="6" placeholder="560038" required />
+          </div>
+        </div>
+        <div class="f-group">
+          <label for="ord-state">State *</label>
+          <input id="ord-state" type="text" placeholder="Karnataka" required />
+        </div>
+        <button type="submit" class="btn-primary full app-cta" id="ord-submit-btn">Place Order</button>
+      </form>
+
+      <div class="sec-row" style="margin-top:20px;">
+        <h2 class="form-title">Saved Orders</h2>
+      </div>
+      <div class="saved-orders-list" id="app-saved-orders"></div>
+    </section>
+
+    <!-- SCREEN 6: ORDER CONFIRMATION -->
+    <section class="app-screen" id="screen-confirm" aria-label="Order Confirmation">
+      <div class="confirm-card">
+        <span class="eyebrow">Order Confirmed</span>
+        <h1 class="screen-h1" style="margin-bottom:10px;">Thank you for your order.</h1>
+        <div class="confirm-id-box" id="confirm-order-id">SRY-2026-0000</div>
+        <p class="confirm-note">Keep this ID to track your order.</p>
+        <div class="confirm-meta" id="confirm-order-meta"></div>
+        <div class="confirm-actions">
+          <button type="button" class="btn-primary full app-cta" id="confirm-copy-btn">Copy ID</button>
+          <button type="button" class="pill outline full app-cta" id="confirm-track-btn">Track Order &rarr;</button>
+          <button type="button" class="text-action" id="confirm-orders-btn">Back to Orders</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: TRACK ORDER -->
+    <section class="app-screen" id="screen-track" aria-label="Track Order">
+      <div class="detail-top-bar">
+        <button type="button" class="back-btn" id="track-back-btn">&larr; Orders</button>
+        <span class="eyebrow" style="margin-bottom:0;">4-Stage Tracker</span>
+      </div>
+
+      <h1 class="screen-h1" style="margin-bottom:12px;">Track Order</h1>
+
+      <form class="track-search-form" id="track-search-form">
+        <input type="text" id="track-input" placeholder="Enter ID (e.g. SRY-2026-4K9M)" aria-label="Order tracking ID" />
+        <button type="submit" class="btn-primary app-cta" id="track-submit-btn">Track</button>
+      </form>
+
+      <div id="track-result"></div>
+    </section>
+
+  </main>
+
+  <div class="app-toast" id="app-toast" role="status">Added to Bag</div>
+
+  <!-- FIXED 3-TAB BOTTOM NAVIGATION BAR -->
+  <nav class="app-tabs" aria-label="App Tabs">
+    <button type="button" class="tab-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="bag">
+      <span class="tab-icon-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7zm3 0a3 3 0 0 1 6 0"/></svg>
+        <em class="tab-badge" id="tab-bag-badge" data-cart-badge>0</em>
+      </span>
+      <span>Bag</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="orders">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Orders</span>
+    </button>
+  </nav>
+
+  <script src="../shared/sizes.js"></script>
+  <script src="../shared/products.js"></script>
+  <script src="../shared/cart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
