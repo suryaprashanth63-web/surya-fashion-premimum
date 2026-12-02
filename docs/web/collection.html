@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SURYA Fashion Premium — Collection</title>
+  <meta name="description" content="Explore all 43 SURYA Fashion Premium pieces across Shirts, T-Shirts, Hoodies, Pants, Shoes and Sets." />
+  <link rel="icon" href="../shared/assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <style>
+    .col-head {
+      padding: 28px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .col-head h1 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.06;
+    }
+    .col-sub {
+      color: var(--mute);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-tab {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .cat-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .search-input {
+      height: 38px;
+      width: min(280px, 100%);
+      padding: 0 14px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+      perspective: 1100px;
+    }
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transform: rotateX(var(--crx, 0deg)) rotateY(var(--cry, 0deg));
+      transition: transform 0.3s var(--ease), border-color 0.25s, box-shadow 0.3s var(--ease);
+    }
+    .prod-card:hover {
+      transform: rotateX(var(--crx, 0deg)) rotateY(var(--cry, 0deg)) translateY(-6px) scale(1.02);
+      border-color: var(--gold);
+      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.16);
+    }
+    .prod-thumb {
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      transform: translateZ(16px);
+      transition: transform 0.3s var(--ease);
+    }
+    .prod-card:hover .prod-thumb {
+      transform: translateZ(26px);
+    }
+    .prod-thumb.cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .prod-thumb.contain img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      padding: 8px;
+    }
+    .prod-sku {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .prod-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 4px 0;
+    }
+    .prod-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--mute);
+    }
+    .prod-meta b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    @media (max-width: 1024px) {
+      .prod-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+    @media (max-width: 400px) {
+      .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .prod-card { padding: 9px; }
+      .prod-name { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wm-bg" id="wm-bg"><span id="wm-text">SURYA</span></div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <img src="../shared/assets/logo.png" alt="SURYA Fashion Premium" />
+        <span class="brand-word">SURYA Fashion Premium</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="collection.html">Collection</a></li>
+        <li><a href="orders.html">Orders</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-nav-btn" type="button" data-open-cart>Bag <span class="cart-badge" data-cart-badge>0</span></button>
+        <button class="mob-menu-btn" id="mob-menu-toggle" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+    <nav class="mob-nav-panel" id="mob-nav-panel" aria-label="Mobile Navigation">
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="orders.html">Orders</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="col-head">
+        <div>
+          <span class="eyebrow">SURYA Fashion Premium &middot; Archive</span>
+          <h1>The Collection</h1>
+          <p class="col-sub" id="col-count">43 pieces across 6 categories</p>
+        </div>
+        <a class="pill outline" href="index.html">&larr; Back Home</a>
+      </div>
+
+      <div class="toolbar">
+        <div class="cat-tabs" id="cat-tabs"></div>
+        <input class="search-input" id="col-search" type="search" placeholder="Search name, SKU, fabric..." aria-label="Search collection" />
+      </div>
+
+      <div class="prod-grid" id="prod-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="yr"></span> SURYA Fashion Premium. All rights reserved.</span>
+      <span>Made to be lived in.</span>
+    </div>
+  </footer>
+
+  <script src="../shared/sizes.js"></script>
+  <script src="../shared/products.js"></script>
+  <script src="../shared/cart.js"></script>
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    const products = window.SURYA_PRODUCTS || [];
+    const categories = window.SURYA_CATEGORIES || [];
+    const params = new URLSearchParams(window.location.search);
+    let activeCat = params.get("cat") || "all";
+    if (!categories.some((c) => c.key === activeCat)) activeCat = "all";
+    let searchQuery = "";
+
+    const wmBg = document.getElementById("wm-bg");
+    const wmText = document.getElementById("wm-text");
+
+    function applyPageTheme(piece) {
+      const root = document.documentElement;
+      if (!piece) {
+        root.style.removeProperty("--bg");
+        root.style.removeProperty("--panel");
+        root.style.removeProperty("--card");
+        root.style.removeProperty("--line");
+        root.style.removeProperty("--ink");
+        root.style.removeProperty("--mute");
+        root.style.removeProperty("--wm");
+        document.body.classList.remove("theme-dark");
+        wmBg.classList.remove("on");
+        return;
+      }
+      const t = window.SURYA_GET_THEME(piece);
+      root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--panel", t.panel);
+      root.style.setProperty("--card", t.dark ? t.panel : "#fffdf8");
+      root.style.setProperty("--line", t.line);
+      root.style.setProperty("--ink", t.ink);
+      root.style.setProperty("--mute", t.mute);
+      root.style.setProperty("--wm", t.wm);
+      document.body.classList.toggle("theme-dark", !!t.dark);
+      wmText.textContent = piece.name;
+      wmBg.classList.add("on");
+    }
+
+    function renderTabs() {
+      const host = document.getElementById("cat-tabs");
+      host.innerHTML = "";
+      categories.forEach((cat) => {
+        const count = cat.key === "all" ? products.length : products.filter((p) => p.group === cat.key).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-tab" + (cat.key === activeCat ? " active" : "");
+        btn.textContent = `${cat.label} (${count})`;
+        btn.addEventListener("click", () => {
+          activeCat = cat.key;
+          renderTabs();
+          renderGrid();
+        });
+        host.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = products.filter((p) => {
+        const catMatch = activeCat === "all" || p.group === activeCat;
+        const qMatch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.sku.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.fabric.toLowerCase().includes(q);
+        return catMatch && qMatch;
+      });
+
+      document.getElementById("col-count").textContent = `${filtered.length} ${filtered.length === 1 ? "piece" : "pieces"} shown`;
+      const grid = document.getElementById("prod-grid");
+      grid.innerHTML = "";
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;color:var(--mute);padding:24px 0;">No pieces match your filter.</p>`;
+        return;
+      }
+
+      filtered.forEach((p) => {
+        const card = document.createElement("a");
+        card.className = "prod-card";
+        card.href = `piece.html?id=${p.id}`;
+        const thumbCls = p.fitMode === "cover" ? "prod-thumb cover" : "prod-thumb contain";
+        const bgStyle = (p.fitMode !== "cover" && p.bgMat && p.bgMat !== "none") ? ` style="background:${p.bgMat};"` : "";
+        const imgSrc = window.SURYA_CART.resolveAsset(p.image);
+        card.innerHTML = `
+          <div class="${thumbCls}"${bgStyle}>
+            <img src="${imgSrc}" alt="${p.name}" loading="lazy" decoding="async" />
+          </div>
+          <span class="prod-sku">${p.sku} &middot; ${p.category}</span>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-meta">
+            <span>${p.theme}</span>
+            <b>${p.price}</b>
+          </div>
+        `;
+        card.addEventListener("mouseenter", () => applyPageTheme(p));
+        card.addEventListener("focus", () => applyPageTheme(p));
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          let pending = false, lastE = null;
+          card.addEventListener("pointermove", (e) => {
+            if (e.pointerType !== "mouse") return;
+            lastE = e;
+            if (pending) return;
+            pending = true;
+            requestAnimationFrame(() => {
+              pending = false;
+              if (!lastE) return;
+              const r = card.getBoundingClientRect();
+              const nx = (lastE.clientX - r.left) / r.width - 0.5;
+              const ny = (lastE.clientY - r.top) / r.height - 0.5;
+              card.style.setProperty("--cry", (nx * 14).toFixed(2) + "deg");
+              card.style.setProperty("--crx", (-ny * 12).toFixed(2) + "deg");
+            });
+          }, { passive: true });
+          card.addEventListener("pointerleave", () => {
+            lastE = null;
+            card.style.setProperty("--cry", "0deg");
+            card.style.setProperty("--crx", "0deg");
+          });
+        }
+        grid.appendChild(card);
+      });
+
+      grid.onmouseleave = () => applyPageTheme(null);
+    }
+
+    document.getElementById("col-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
