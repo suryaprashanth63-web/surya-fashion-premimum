@@ -12,16 +12,15 @@
   <link rel="stylesheet" href="../shared/base.css" />
   <link rel="stylesheet" href="app.css" />
 </head>
-<body>
+<body class="shell-chrome-hidden">
 
-  <div class="wm-bg" id="app-wm"><span id="app-wm-text">SURYA</span></div>
+  <div class="wm-bg" id="app-wm"><span id="app-wm-text"></span></div>
 
   <!-- COMPACT APP TOP BAR (safe-area aware, no website nav links) -->
   <header class="shell-bar" id="shell-bar">
     <div class="shell-bar-inner">
-      <button type="button" class="shell-brand-btn" id="brand-home-btn" aria-label="SURYA Fashion Premium Home">
-        <img src="../shared/assets/logo.png" alt="SURYA" />
-        <span>SURYA Fashion Premium</span>
+      <button type="button" class="shell-brand-btn" id="brand-home-btn" aria-label="Home">
+        <img src="../shared/assets/logo.png" alt="Home" />
       </button>
       <span class="shell-screen-label" id="shell-screen-label">Home</span>
     </div>
@@ -29,20 +28,79 @@
 
   <main class="app-main" id="app-main">
 
+    <!-- SCREEN 0A: BRAND WELCOME PICTURE PAGE -->
+    <section class="app-screen active" id="screen-brand-welcome" aria-label="Welcome">
+      <div class="brand-picture-frame">
+        <img class="brand-picture-bg" src="assets/welcome-rack-final.jpg" alt="Welcome to SURYA Fashion Premium" />
+        <img class="brand-logo-mark" id="brand-logo-mark" src="assets/logo-mark.png" alt="SURYA" />
+      </div>
+    </section>
+
+    <!-- SCREEN 0B: LOGIN / SIGN UP -->
+    <section class="app-screen" id="screen-auth" aria-label="Account Access">
+      <div class="auth-wrap">
+        <div class="auth-brand">
+          <img class="auth-logo" src="../shared/assets/logo.png" alt="SURYA crest" />
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-mode-tabs" role="tablist" aria-label="Account Mode">
+            <button type="button" class="auth-mode-btn" id="auth-tab-signup" role="tab" aria-selected="false">Sign up</button>
+            <button type="button" class="auth-mode-btn active" id="auth-tab-login" role="tab" aria-selected="true">Log in</button>
+          </div>
+
+          <div class="auth-error" id="auth-error" role="alert" aria-live="polite" hidden></div>
+
+          <form class="auth-form" id="auth-signup-form" novalidate hidden>
+            <div class="auth-field">
+              <label for="su-name">Full Name</label>
+              <input id="su-name" type="text" autocomplete="name" placeholder="Enter your full name" required />
+            </div>
+            <div class="auth-field">
+              <label for="su-phone">Phone (10 digits)</label>
+              <input id="su-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="9876543210" maxlength="14" required />
+            </div>
+            <div class="auth-field">
+              <label for="su-email">Email</label>
+              <input id="su-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <div class="auth-field">
+              <label for="su-password">Password (min 8 characters)</label>
+              <input id="su-password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required />
+            </div>
+            <div class="auth-field">
+              <label for="su-confirm">Confirm Password</label>
+              <input id="su-confirm" type="password" autocomplete="new-password" placeholder="Re-enter password" required />
+            </div>
+            <button type="submit" class="auth-submit-btn" id="auth-signup-submit">Create Account</button>
+          </form>
+
+          <form class="auth-form" id="auth-login-form" novalidate>
+            <div class="auth-field">
+              <label for="li-email">Email</label>
+              <input id="li-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <div class="auth-field">
+              <label for="li-password">Password</label>
+              <input id="li-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            </div>
+            <button type="submit" class="auth-submit-btn" id="auth-login-submit">Log in</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- SCREEN 1: HOME -->
-    <section class="app-screen active" id="screen-home" aria-label="Home">
+    <section class="app-screen" id="screen-home" aria-label="Home">
+      <div class="home-greeting" id="home-greeting" hidden></div>
       <div class="app-hero">
         <div class="app-hero-inner">
           <img class="app-hero-logo" src="../shared/assets/logo.png" alt="SURYA crest" />
-          <span class="eyebrow">SURYA Fashion Premium</span>
-          <h1>Made to be lived in.</h1>
-          <p>Quality pieces with simple, timeless design.</p>
         </div>
       </div>
 
       <div class="sec-row">
         <span class="eyebrow" style="margin-bottom:0;">Categories</span>
-        <button type="button" class="text-action" id="home-see-all">View All (43)</button>
       </div>
       <div class="cat-rail" id="home-cat-rail" aria-label="Categories"></div>
 
@@ -68,9 +126,8 @@
     <!-- SCREEN 2: SHOP -->
     <section class="app-screen" id="screen-shop" aria-label="Shop">
       <div class="shop-search-wrap">
-        <input type="search" id="shop-search" placeholder="Search name, SKU, fabric..." aria-label="Search products" />
+        <input type="search" id="shop-search" placeholder="Search name or category..." aria-label="Search products" />
       </div>
-      <div class="chip-rail" id="shop-cats" role="tablist" aria-label="Filter by category"></div>
       <div class="shop-meta">
         <span id="shop-count">43 pieces</span>
       </div>
@@ -80,10 +137,9 @@
     <!-- SCREEN 3: IN-APP PRODUCT DETAIL -->
     <section class="app-screen" id="screen-detail" aria-label="Product Detail">
       <div class="detail-top-bar">
-        <button type="button" class="back-btn" id="detail-back-btn">&larr; Back</button>
+        <button type="button" class="back-btn js-history-back" id="detail-back-btn">&larr; Back</button>
         <div class="detail-pager">
           <button type="button" class="pager-btn" id="detail-prev-btn" aria-label="Previous piece">&lsaquo;</button>
-          <span id="detail-sku">SRY-01</span>
           <button type="button" class="pager-btn" id="detail-next-btn" aria-label="Next piece">&rsaquo;</button>
         </div>
       </div>
@@ -94,10 +150,10 @@
             <div class="slab-art" id="detail-art">
               <img id="detail-img" src="" alt="" />
             </div>
-            <div class="slab-foot"><span>SURYA</span><span id="detail-slab-cat">Category</span></div>
+            <div class="slab-foot"><span id="detail-slab-cat">Category</span></div>
           </div>
           <div class="slab-face slab-back">
-            <div class="back-top"><span>SURYA ARCHIVE</span><span id="detail-back-sku">SRY-01</span></div>
+            <div class="back-top"><span id="detail-back-cat">Category</span></div>
             <div>
               <h3 id="detail-back-name">Piece</h3>
               <p id="detail-back-fabric"></p>
@@ -138,6 +194,9 @@
 
     <!-- SCREEN 4: BAG -->
     <section class="app-screen" id="screen-bag" aria-label="Bag">
+      <div class="screen-top-nav">
+        <button type="button" class="back-btn back-arrow-btn js-history-back" id="bag-back-btn" aria-label="Back">&larr;</button>
+      </div>
       <div class="sec-row">
         <h1 class="screen-h1">Your Bag</h1>
         <button type="button" class="text-action" id="bag-clear-btn">Clear</button>
@@ -153,9 +212,20 @@
 
     <!-- SCREEN 5: ORDERS -->
     <section class="app-screen" id="screen-orders" aria-label="Orders">
+      <div class="screen-top-nav">
+        <button type="button" class="back-btn back-arrow-btn js-history-back" id="orders-back-btn" aria-label="Back">&larr;</button>
+      </div>
       <div class="sec-row" style="margin-top:4px;">
         <h1 class="screen-h1">Orders &amp; Delivery</h1>
         <button type="button" class="pill outline sm-pill" id="orders-open-track-btn">Track Order</button>
+      </div>
+
+      <div class="account-bar" id="orders-account-bar">
+        <div class="account-bar-info">
+          <span class="account-bar-label">Signed in as</span>
+          <strong class="account-bar-name" id="orders-account-name">Guest</strong>
+        </div>
+        <button type="button" class="account-logout-btn" id="orders-logout-btn">Log out</button>
       </div>
 
       <div class="orders-bag-box" id="orders-bag-summary"></div>
@@ -203,10 +273,13 @@
 
     <!-- SCREEN 6: ORDER CONFIRMATION -->
     <section class="app-screen" id="screen-confirm" aria-label="Order Confirmation">
+      <div class="screen-top-nav">
+        <button type="button" class="back-btn back-arrow-btn js-history-back" id="confirm-back-btn" aria-label="Back">&larr;</button>
+      </div>
       <div class="confirm-card">
         <span class="eyebrow">Order Confirmed</span>
         <h1 class="screen-h1" style="margin-bottom:10px;">Thank you for your order.</h1>
-        <div class="confirm-id-box" id="confirm-order-id">SRY-2026-0000</div>
+        <div class="confirm-id-box" id="confirm-order-id">ORD-2026-0000</div>
         <p class="confirm-note">Keep this ID to track your order.</p>
         <div class="confirm-meta" id="confirm-order-meta"></div>
         <div class="confirm-actions">
@@ -220,14 +293,14 @@
     <!-- SCREEN 7: TRACK ORDER -->
     <section class="app-screen" id="screen-track" aria-label="Track Order">
       <div class="detail-top-bar">
-        <button type="button" class="back-btn" id="track-back-btn">&larr; Orders</button>
+        <button type="button" class="back-btn back-arrow-btn js-history-back" id="track-back-btn" aria-label="Back">&larr;</button>
         <span class="eyebrow" style="margin-bottom:0;">4-Stage Tracker</span>
       </div>
 
       <h1 class="screen-h1" style="margin-bottom:12px;">Track Order</h1>
 
       <form class="track-search-form" id="track-search-form">
-        <input type="text" id="track-input" placeholder="Enter ID (e.g. SRY-2026-4K9M)" aria-label="Order tracking ID" />
+        <input type="text" id="track-input" placeholder="Enter ID (e.g. ORD-2026-4K9M)" aria-label="Order tracking ID" />
         <button type="submit" class="btn-primary app-cta" id="track-submit-btn">Track</button>
       </form>
 

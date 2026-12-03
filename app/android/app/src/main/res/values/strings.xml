@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SURYA Fashion Premium</string>
+    <string name="title_activity_main">SURYA Fashion Premium</string>
+    <string name="package_name">com.surya.fashion</string>
+    <string name="custom_url_scheme">com.surya.fashion</string>
+</resources>

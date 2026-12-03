@@ -10,6 +10,8 @@ build/
 dist/
 app/build/
 .gradle/
+local.properties
+app/android/captures/
 tests/screenshots/
 firebase.json
 .firebaserc

@@ -1,0 +1,83 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+android {
+    namespace = "com.surya.fashion"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.surya.fashion"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    def suryaSigningProps = [:]
+    def userGradlePropsTxt = new File(System.getProperty('user.home'), '.gradle/gradle.properties.txt')
+    if (!project.hasProperty('SURYA_RELEASE_STORE_FILE') && userGradlePropsTxt.isFile()) {
+        userGradlePropsTxt.eachLine('UTF-8') { raw ->
+            def line = raw.trim()
+            if (line && !line.startsWith('#') && line.contains('=')) {
+                def idx = line.indexOf('=')
+                suryaSigningProps[line.substring(0, idx).trim()] = line.substring(idx + 1).trim()
+            }
+        }
+    }
+    def ksFile = (project.findProperty('SURYA_RELEASE_STORE_FILE') ?: suryaSigningProps['SURYA_RELEASE_STORE_FILE'])?.toString()?.replace('\\\\', '\\')
+    def ksPass = (project.findProperty('SURYA_RELEASE_STORE_PASSWORD') ?: suryaSigningProps['SURYA_RELEASE_STORE_PASSWORD'])?.toString()
+    def ksAlias = (project.findProperty('SURYA_RELEASE_KEY_ALIAS') ?: suryaSigningProps['SURYA_RELEASE_KEY_ALIAS'])?.toString()
+    def ksKeyPass = (project.findProperty('SURYA_RELEASE_KEY_PASSWORD') ?: suryaSigningProps['SURYA_RELEASE_KEY_PASSWORD'])?.toString()
+
+    signingConfigs {
+        release {
+            if (ksFile && ksPass && ksAlias && ksKeyPass) {
+                storeFile file(ksFile)
+                storePassword ksPass
+                keyAlias ksAlias
+                keyPassword ksKeyPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (ksFile && ksPass && ksAlias && ksKeyPass) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
